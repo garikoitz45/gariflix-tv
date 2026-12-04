@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String          @id @default(cuid())
+  email         String          @unique
+  passwordHash  String
+  displayName   String
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  refreshTokens RefreshToken[]
+  library       LibraryItem[]
+  history       WatchHistory[]
+  addons        InstalledAddon[]
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model LibraryItem {
+  id        String   @id @default(cuid())
+  userId    String
+  mediaId   String
+  mediaType String
+  title     String
+  poster    String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaId])
+  @@index([userId])
+}
+
+model WatchHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  mediaId     String
+  mediaType   String
+  title       String
+  poster      String?
+  positionSec  Int      @default(0)
+  durationSec  Int      @default(0)
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaId])
+  @@index([userId, updatedAt])
+}
+
+model InstalledAddon {
+  id          String   @id @default(cuid())
+  userId      String
+  manifestUrl String
+  manifestId  String
+  name        String
+  version     String
+  logo        String?
+  description String?
+  enabled     Boolean  @default(true)
+  installedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, manifestUrl])
+  @@index([userId])
+}

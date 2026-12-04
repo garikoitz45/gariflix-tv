@@ -1,0 +1,16 @@
+{
+  "id": "com.garyflix.demo",
+  "version": "1.0.0",
+  "name": "Garyflix Demo",
+  "description": "Addon local de demostración con contenido de ejemplo.",
+  "resources": ["catalog", "meta", "stream"],
+  "types": ["movie"],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "garyflix-demo",
+      "name": "Garyflix Demo"
+    }
+  ],
+  "logo": "https://placehold.co/256x256/111111/E31B23?text=G"
+}

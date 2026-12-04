@@ -1,0 +1,27 @@
+{
+  "name": "garyflix-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main/main.js",
+  "scripts": {
+    "build:web": "cross-env DESKTOP_BUILD=1 NEXT_PUBLIC_API_URL=http://localhost:4000 npm --prefix ../apps/web run build",
+    "prepare:renderer": "node scripts/prepare-renderer.js",
+    "dist": "npm run build:web && npm run prepare:renderer && electron-builder",
+    "dist:linux": "npm run dist -- --linux AppImage",
+    "dist:win": "npm run dist -- --win nsis"
+  },
+  "build": {
+    "appId": "com.garyflix.desktop",
+    "productName": "Garyflix",
+    "directories": { "output": "../dist" },
+    "files": ["main/**/*", "renderer/**/*"],
+    "linux": { "target": ["AppImage"], "category": "AudioVideo" },
+    "win": { "target": [{"target":"nsis","arch":["x64"]}] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true }
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}
