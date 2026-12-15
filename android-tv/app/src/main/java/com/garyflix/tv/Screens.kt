@@ -152,7 +152,7 @@ fun SettingsScreen(repo: Repo, nav: Nav) {
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )
             Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Btn("Guardar") { repo.setApiBase(server); saved = true }
+                Btn("Guardar") { repo.updateApiBase(server); saved = true }
             }
             if (saved) Text("Guardado", color = C.mute, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         }
@@ -206,7 +206,7 @@ fun LoginScreen(repo: Repo, onClose: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Btn(if (busy) "Un momento…" else if (register) "Registrarme" else "Entrar", primary = true) {
                         if (busy) return@Btn
-                        repo.setApiBase(server)
+                        repo.updateApiBase(server)
                         scope.launch {
                             busy = true
                             error = ""

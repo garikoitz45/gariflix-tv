@@ -118,7 +118,7 @@ class Repo(ctx: Context) {
 
     // ---------- servidor y sesión ----------
 
-    fun setApiBase(v: String) {
+    fun updateApiBase(v: String) {
         var s = v.trim().trimEnd('/')
         if (s.isNotEmpty() && !s.startsWith("http://") && !s.startsWith("https://")) s = "http://$s"
         apiBase = s
