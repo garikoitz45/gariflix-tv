@@ -9,7 +9,8 @@ App nativa (Kotlin + Jetpack Compose + Media3/ExoPlayer). Mismo menú y skin que
 - Reproductor HLS/MP4 con reanudación y guardado de progreso cada 15 s.
 - Mando a distancia (D-pad) con foco visible en rojo, y pantalla táctil.
 - HTTP plano permitido (streams tipo `http://IP:puerto/...m3u8`).
-- Torrents (`infoHash`) no soportados todavía: se muestran como no compatibles.
+- Streams HTTP/HLS se reproducen internamente.
+- `externalUrl`, enlaces `magnet` y torrents (`infoHash`) se abren con una app compatible instalada.
 
 ## Compilar el APK
 **Opción A – GitHub (sin instalar nada):** sube el proyecto a un repo → pestaña *Actions* → *Compilar APK* → *Run workflow*.

@@ -36,7 +36,7 @@ data class CatalogRef(
     val needsExtra: Boolean,
 )
 
-data class StreamOption(val title: String, val url: String?, val note: String? = null)
+data class StreamOption(val title: String, val url: String?, val note: String? = null, val external: Boolean = false)
 
 data class Hist(
     val mediaId: String,

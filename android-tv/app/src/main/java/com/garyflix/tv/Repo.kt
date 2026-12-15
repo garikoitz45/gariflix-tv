@@ -429,15 +429,31 @@ class Repo(ctx: Context) {
                     val arr = try { JSONObject(r.body).optJSONArray("streams") } catch (e: Exception) { null }
                         ?: return@async emptyList<StreamOption>()
                     arr.objs().map { s ->
-                        val url = s.str("url")
+                        val magnet = s.str("magnet")
+                        val infoHash = s.str("infoHash")
+                        val torrentUrl = if (infoHash != null) {
+                            val builder = Uri.Builder().scheme("magnet").authority("").appendQueryParameter("xt", "urn:btih:$infoHash")
+                            s.str("name")?.let { builder.appendQueryParameter("dn", it) }
+                            s.optJSONArray("sources")?.let { sources ->
+                                for (i in 0 until sources.length()) {
+                                    val source = sources.optString(i).takeIf { it.startsWith("tracker:") }
+                                    source?.removePrefix("tracker:")?.takeIf { it.isNotBlank() }
+                                        ?.let { builder.appendQueryParameter("tr", it) }
+                                }
+                            }
+                            builder.build().toString()
+                        } else magnet
+                        val ytId = s.str("ytId")
+                        val youtubeUrl = ytId?.let { "https://www.youtube.com/watch?v=$it" }
+                        val externalUrl = s.str("externalUrl")
+                        val url = s.str("url") ?: torrentUrl ?: youtubeUrl ?: externalUrl
+                        val external = torrentUrl != null || youtubeUrl != null || externalUrl != null
                         val label = listOfNotNull(s.str("name"), s.str("title")).joinToString(" · ").ifBlank { "Fuente" }
                         val note = when {
                             url != null -> null
-                            s.str("infoHash") != null -> "Torrent: no compatible en esta versión"
-                            s.str("externalUrl") != null -> "Enlace externo: no compatible"
                             else -> "No reproducible"
                         }
-                        StreamOption("$label  (${a.name})", url, note)
+                        StreamOption("$label  (${a.name})", url, note, external)
                     }
                 }
             }.awaitAll().flatten()

@@ -18,8 +18,8 @@ android {
         applicationId = "com.garyflix.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "2.0.1"
         // URL de tu API (docker compose). Se puede cambiar dentro de la app (Ajustes / Login).
         val api = System.getenv("GARYFLIX_API_BASE_URL") ?: ""
         buildConfigField("String", "DEFAULT_API", "\"$api\"")

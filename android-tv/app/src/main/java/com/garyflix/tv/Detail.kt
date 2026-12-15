@@ -1,5 +1,7 @@
 package com.garyflix.tv
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +34,7 @@ import coil.compose.AsyncImage
 
 @Composable
 fun DetailScreen(repo: Repo, media: Media, nav: Nav) {
+    val context = LocalContext.current
     var detail by remember { mutableStateOf(Detail(media)) }
     var loading by remember { mutableStateOf(true) }
     var episode by remember { mutableStateOf<Episode?>(null) }
@@ -103,9 +107,13 @@ fun DetailScreen(repo: Repo, media: Media, nav: Nav) {
                         if (url != null) {
                             Tv(
                                 {
-                                    val key = episode?.id ?: m.id
-                                    val title = if (episode != null) "${m.name} · T${episode!!.season}E${episode!!.number}" else m.name
-                                    nav.push(Route.Play(m, key, title, url))
+                                    if (s.external) {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                    } else {
+                                        val key = episode?.id ?: m.id
+                                        val title = if (episode != null) "${m.name} · T${episode!!.season}E${episode!!.number}" else m.name
+                                        nav.push(Route.Play(m, key, title, url))
+                                    }
                                 },
                                 Modifier.fillMaxWidth(), RoundedCornerShape(10.dp),
                             ) {
